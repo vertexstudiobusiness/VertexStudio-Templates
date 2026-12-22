@@ -73,6 +73,7 @@ function render() {
   const noSaves = savedOnly && !favorites.size;
   $('#empty h2').textContent = noSaves ? 'No saved templates yet' : 'No matches found';
   $('#empty p').textContent = noSaves ? 'Tap a heart to keep a template here.' : 'Try another keyword or category.';
+  cards.dispatchEvent(new CustomEvent("collectionchange", {detail:results}));
   cards.innerHTML = results.map((t,i) => `
     <article>
       <a href="${root}${t.slug}/" target="_blank" rel="noopener" aria-label="Preview ${t.name} in a new tab">
@@ -105,11 +106,19 @@ function showCollection(saved) {
   savedOnly = saved;
   category = 'All templates';
   query.value = '';
+  $("#templates").focus({preventScroll:true});
+  $("#templates").scrollIntoView();
   render();
 }
 $('#saved').onclick = () => showCollection(!savedOnly);
 $('#browse').onclick = $('#empty button').onclick = () => showCollection(false);
 query.oninput = order.onchange = render;
+query.onkeydown = event => {
+  if (event.key === "Enter") {
+    $("#templates").focus({preventScroll:true});
+    $("#templates").scrollIntoView();
+  }
+};
 document.querySelectorAll('.views button').forEach(button => {
   button.onclick = () => {
     cards.classList.toggle('list', button.dataset.icon === 'list');

@@ -6,9 +6,16 @@
   <title>Website Templates — Vertex Studio</title>
   <meta name="description" content="Browse and save Vertex Studio website templates for cafés, restaurants, hotels and clothing brands. Explore all 16 live demos.">
   <meta name="theme-color" content="#faf9f4">
+  <link rel="canonical" href="https://vertexstudio-templates.onrender.com/">
+  <meta property="og:title" content="Vertex Studio — Website Templates">
+  <meta property="og:description" content="Explore live websites for cafés, restaurants, hotels and clothing brands.">
+  <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath fill='%23354329' d='M0 2h10l14 26-4 7zM15 2h9l4 8 4-8h8L26 24z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="gallery/style.css">
+  <link rel="stylesheet" href="gallery/studio.css">
   <script defer src="gallery/catalog.js"></script>
+  <script defer src="gallery/studio.js"></script>
+  <noscript><style>nav,.search,.tools,.showcase-controls{display:none}</style></noscript>
 </head>
 <body id="top">
   <a class="skip" href="#templates">Skip to templates</a>
@@ -27,18 +34,36 @@
   </header>
   <main>
     <section class="hero">
-      <div class="ornament" aria-hidden="true">
-        <svg viewBox="0 0 48 26"><path d="M1 25h46M13 25a11 11 0 0 1 22 0M24 1v9M15 3l3.5 8M7 8l6.5 6.5M2 16l8 3.5M33 3l-3.5 8M41 8l-6.5 6.5M46 16l-8 3.5"/></svg>
+      <div class="wrap stage">
+        <div class="copy">
+          <div class="ornament">
+            <svg aria-hidden="true" viewBox="0 0 48 26"><path d="M1 25h46M13 25a11 11 0 0 1 22 0M24 1v9M15 3l3.5 8M7 8l6.5 6.5M2 16l8 3.5M33 3l-3.5 8M41 8l-6.5 6.5M46 16l-8 3.5"/></svg> The collection
+          </div>
+          <h1>Website <em>Templates</em></h1>
+          <p>Handcrafted websites for cafés, restaurants, hotels and fashion brands.</p>
+          <label class="search">
+            <span data-icon="search"></span>
+            <input id="query" type="search" aria-label="Search templates" placeholder="Search templates..." autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+        </div>
+        <div class="showcase" role="region" aria-label="Featured templates">
+          <span id="cameraHelp" class="sr">Use the left and right arrow keys to rotate the view. Press Enter to open the preview.</span>
+          <div class="desk">
+            <img id="computer" src="gallery/studio/view0.webp" width="1000" height="750" alt="Miniature Vertex Studio workstation" fetchpriority="high" draggable="false">
+            <a id="screen" aria-describedby="cameraHelp" href="the-grand-table/" target="_blank" rel="noopener" aria-label="Preview The Grand Table in a new tab">
+              <img src="gallery/the-grand-table.webp" alt="" draggable="false">
+            </a>
+          </div>
+          <div class="showcase-controls">
+            <button id="previous" aria-label="Previous featured template"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <a id="featured" href="the-grand-table/" target="_blank" rel="noopener" aria-live="polite"><span>The Grand Table</span><span data-icon="arrow"></span></a>
+            <button id="next" aria-label="Next featured template"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          </div>
       </div>
-      <h1>Website <em>Templates</em></h1>
-      <p>Handcrafted websites for cafés, restaurants, hotels and fashion brands.</p>
-      <label class="search">
-        <span data-icon="search"></span>
-        <input id="query" type="search" aria-label="Search templates" placeholder="Search templates..." autocomplete="off">
-        <kbd>/</kbd>
-      </label>
+      </div>
     </section>
-    <section id="templates" class="wrap" aria-label="Template collection">
+    <section id="templates" tabindex="-1" class="wrap" aria-label="Template collection">
       <div id="categories" class="tools">
         <div id="filters" role="group" aria-label="Category"></div>
         <div class="display">
@@ -52,13 +77,31 @@
         </div>
       </div>
       <div id="status" role="status"></div>
-      <div id="cards"></div>
+      <div id="cards">
+        <a href="the-haven/">The Haven</a>
+        <a href="maison-sucre/">Maison Sucré</a>
+        <a href="the-grand-table/">The Grand Table</a>
+        <a href="elan-studio/">ÉLAN Studio</a>
+        <a href="brew-co/">Brew &amp; Co</a>
+        <a href="aurelia-resorts/">Aurelia Resorts</a>
+        <a href="cafe-maison/">Café Maison</a>
+        <a href="luna-collective/">LUNA Collective</a>
+        <a href="rajmahal-heritage/">Rajmahal Heritage</a>
+        <a href="sunday-social/">Sunday Social</a>
+        <a href="offgrid/">OFFGRID</a>
+        <a href="spice-heritage/">Spice Heritage</a>
+        <a href="grand-meridian/">Grand Meridian</a>
+        <a href="the-daily-grind/">The Daily Grind</a>
+        <a href="form-fit/">FORM &amp; FIT</a>
+        <a href="urban-bites/">Urban Bites</a>
+      </div>
       <div id="empty" hidden><h2></h2><p></p><button class="cta">View all templates</button></div>
     </section>
   </main>
   <footer id="contact" class="wrap"><strong>Vertex Studio</strong><a href="mailto:hello@vertexstudio.dev">hello@vertexstudio.dev</a><a href="#">Back to top ↑</a></footer>
   <dialog aria-labelledby="aboutHeading">
     <button aria-label="Close" data-icon="close"></button>
+    <div class="landscape"></div>
     <h2 id="aboutHeading">About Vertex Studio</h2>
     <p>We design websites for cafés, restaurants, hotels and clothing brands. Explore a live demo by opening any template, or tap the heart to save it in this browser.</p>
     <p>Want to adapt a design for your business? Email us with the template name and what you’d like to change.</p>
