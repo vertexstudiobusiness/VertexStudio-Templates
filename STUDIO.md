@@ -5,7 +5,7 @@
 The Render homepage is a directory of 16 independent websites. At the start of the redesign the root, Main, gallery CSS and JavaScript, and each demo's index matched the corresponding deployed files. The four category directories contain authoring projects, including React components such as booking dialogs, menus, shopping features and galleries. The slug directories contain public builds. Editing one of these builds would change the product a visitor is trying to evaluate.
 
 1. Preserve every link, template name, category, search term, date and saved slug. Keep the four business categories and email contact visible. The template grid must work without motion.
-2. Introduce a recognizable studio on the first screen. Put a genuine demo on the monitor, keep the existing editorial typography, and carry the ivory, olive and brass colors into keys, controls and shadows. Keep the original valley engraving in About.
+2. Introduce a recognizable studio on the first screen. Put a genuine demo on the monitor, keep the existing editorial typography, and carry the ivory, teal and brass colors into keys, controls and shadows. Keep the original valley engraving in About.
 3. Let people browse immediately. The screen and caption open a live site. The arrows cycle the current collection. Search supports accents, multiple words and template codes. Enter moves to the results. Favorites stay local to the browser and can still be toggled in memory if storage fails.
 4. Check narrow screens, keyboard focus, fallback links and asset requests before publishing. Render serves static files from the repo root. No frontend build or separate CMS is needed.
 
@@ -39,3 +39,10 @@ sh "$project/tools/pack.sh" "$@"
 ```
 
 If the default camera changes, update the initial #screen rule in gallery/studio.css using view0.json as well. Run the gallery locally with `python -m http.server 8010`. In a second terminal with Python Playwright installed, use `python tools/check.py chromium --camera`. Substitute firefox or webkit for the other engines. The checks cover both entry points, 320–1440 px widths, links, controls, storage, reduced motion, the no-script directory and optional camera traversal. Also inspect the desk silhouette and the monitor edge at the extremes. Demo-specific payment, booking and form submissions are outside these checks.
+
+
+## Glass gallery
+
+Both entry points share gallery/glass.css and gallery/halo.js. The glass loop uses a WebGL 2 fragment shader with an orthographic tube profile. It follows the studio camera angle and scroll position. The still in gallery/studio/halo.webp is a frame from this renderer. It remains in place for reduced motion, data saving and missing graphics support. The monitor and every demo link work independently of the shader.
+
+The entrance uses locally served GSAP 3.13.0 under the [GSAP standard licence](https://gsap.com/standard-license/). Instrument Serif Italic is served as a Latin WOFF2 subset under gallery/serif-LICENSE.txt. No bundler or external font requests are required.

@@ -4,7 +4,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 engine = sys.argv[1] if len(sys.argv) > 1 else 'chromium'
-base = 'http://localhost:8010/'
+base = next((arg for arg in sys.argv if arg.startswith('http://127.0.0.1:')), 'http://localhost:8010/')
 with sync_playwright() as runtime:
     browser = getattr(runtime, engine).launch(
         executable_path=shutil.which('chromium') if engine == 'chromium' else None)
