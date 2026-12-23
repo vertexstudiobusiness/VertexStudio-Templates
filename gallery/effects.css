@@ -137,3 +137,30 @@ footer.wrap {margin-top:0;border:0}
     #industries button.enter::before {animation:arrive .65s .12s backwards}
   }
 }
+
+/* Follow native scrolling in both directions without a scroll listener. */
+@keyframes reading-progress {
+  from {transform:scaleX(0)}
+  to {transform:scaleX(1)}
+}
+@keyframes preview-depth {
+  from {translate:0 5%;scale:.94}
+  40%,60% {translate:0 0;scale:1}
+  to {translate:0 -5%;scale:.94}
+}
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:scroll(root)) and (animation-timeline:view()) {
+    body::before {
+      content:"";position:fixed;inset:0 0 auto;height:3px;z-index:100;
+      pointer-events:none;transform-origin:left;
+      background:linear-gradient(90deg,var(--olive),#98a765,#d99a36);
+      animation:reading-progress auto linear both;
+      animation-timeline:scroll(root);
+    }
+    #cards:not(.list) .frame {view-timeline-name:--preview}
+    #cards:not(.list) .frame img {
+      animation:preview-depth auto linear both;
+      animation-timeline:--preview;
+    }
+  }
+}
