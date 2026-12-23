@@ -102,9 +102,9 @@ cards.onclick = event => {
     $('#total').textContent = favorites.size || '';
   }
 };
-function showCollection(saved) {
+function showCollection(saved, selected = 'All templates') {
   savedOnly = saved;
-  category = 'All templates';
+  category = selected;
   query.value = '';
   $("#templates").focus({preventScroll:true});
   $("#templates").scrollIntoView();

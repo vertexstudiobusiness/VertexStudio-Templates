@@ -1,0 +1,139 @@
+.hero {
+  position:relative;
+  background:radial-gradient(ellipse at 74% 46%,#ffdc92 0%,transparent 42%),
+    linear-gradient(118deg,#fffdf4,#f5efd9 48%,#c8cdab);
+}
+.hero::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(#70602d66 .85px,transparent 1px) 50% 50% / 6px 6px;
+  mask-image:radial-gradient(ellipse 38% 64% at 75% 45%,#000 15%,transparent);
+}
+h1 em {color:var(--olive)}
+.search {position:relative}
+.search::after,.frame::after {
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;
+  background:conic-gradient(from var(--angle,1rad),#fffbd0,#dd952c 8%,transparent 27% 73%,#91ae4c 93%,#fffbd0);
+  mask:linear-gradient(black,black) content-box,linear-gradient(black,black);
+  mask-composite:exclude;pointer-events:none;opacity:0;transition:opacity .25s;
+}
+.search:is(:hover,:focus-within)::after,article a:is(:hover,:focus-visible) .frame::after {opacity:1}
+.search:is(:hover,:focus-within),article a:is(:hover,:focus-visible) .frame {
+  box-shadow:0 6px 30px #ac822438,0 0 12px #e8b25766;
+}
+.frame canvas {position:absolute;inset:0;pointer-events:none;opacity:.74}
+.frame img {position:relative}
+.frame.alive img {filter:url(#decay)}
+.frame span {border-radius:30px;background:#252e1d;color:#fffbe5}
+#industries {
+  margin-top:clamp(48px,8vw,126px);padding:52px 0 64px;
+  background:#202819;color:var(--paper);
+}
+#industries h2 {
+  margin:0 6% 26px;font:600 12px 'DM Sans',sans-serif;
+  letter-spacing:.18em;text-transform:uppercase;color:#e2cb8a;
+}
+#industries button {
+  position:relative;display:flex;width:100%;padding:0 6%;gap:4vw;
+  height:clamp(80px,9vw,148px);overflow:hidden;border-top:1px solid #ffffff38;
+  font:italic clamp(34px,5.6vw,95px)/1 Georgia,serif;letter-spacing:-.05em;
+}
+#industries button:last-child {border-bottom:1px solid #ffffff38}
+#industries small {font:500 13px 'DM Sans',sans-serif;letter-spacing:.1em;color:#e2cb8a}
+#industries svg {margin-left:auto;width:.75em;height:.75em}
+#industries button>div {
+  position:absolute;inset:0;pointer-events:none;display:flex;background:#edcf83;
+  color:var(--ink);transform:translateY(var(--from,-101%));visibility:hidden;
+}
+#industries button>div>div,#industries span {display:flex;align-items:center;flex:none}
+#industries span {justify-content:space-around;width:max(32vw,405px)}
+#industries img {width:34%;height:clamp(58px,6vw,110px);object-fit:cover;border-radius:100px}
+#industries button:focus-visible {outline-offset:-5px;outline:3px solid #edcf83}
+footer.wrap {margin-top:0;border:0}
+@keyframes flow {to {transform:translateX(-50%)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #industries button>div {transition:transform .35s,visibility .35s}
+  #industries button:hover>div {transform:translateY(0);visibility:visible}
+  #industries button:hover>div>div {animation:flow 19s linear infinite}
+  #industries button:nth-child(odd):hover>div>div {animation-direction:reverse}
+}
+@media (max-width:700px) {
+  .hero::before {mask-image:radial-gradient(ellipse 65% 32% at 50% 73%,black,transparent)}
+}
+
+/* Keep controls comfortable at phone widths, including short screens. */
+@media (max-width:730px) {
+  .bar {padding:10px 0 3px}
+  .bar nav {margin-top:3px}
+  .bar .cta,.sort,#filters button,#featured {min-height:44px}
+  .copy {padding-top:18px}
+  h1 {font-size:min(11.6vw,68px);margin:10px 0}
+  .copy p {text-wrap:balance}
+  .hero {background:radial-gradient(ellipse 75% 51% at 55% 69%,#ffda8a 2%,transparent 86%),linear-gradient(157deg,#fffcf0 30%,#d4d8b8)}
+  .showcase {width:min(100%,max(295px,46svh))}
+  .showcase-controls {padding-bottom:12px}
+  #filters {padding:0;gap:6px}
+  .tools {gap:10px;padding:14px 0}
+  .display {padding-top:8px}
+  .caption,.list .caption {padding-right:46px}
+  .list .frame {flex:none}
+  #industries {padding:32px 0}
+  #industries button {font-size:clamp(26px,8vw,46px);gap:3vw}
+  #industries button::before {
+    content:"";order:1;margin-left:auto;width:18%;aspect-ratio:1.6;border-radius:40px;
+    background:var(--sample) center/cover;
+  }
+  #industries button svg {order:2;margin:0}
+  footer.wrap {padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+@media(max-width:580px) {
+  #filters {display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  #filters button {grid-column:span 2;padding:0;font-size:clamp(12px,3.3vw,14px)}
+  #filters button:nth-child(n+4) {grid-column:span 3}
+}
+@media(max-width:399px) {
+  #filters button:nth-child(-n+3) svg {display:none}
+}
+@media(hover:none) {
+  article a:hover:not(:focus-visible) .frame span {opacity:0}
+  article a:hover img {transform:none}
+  article a:active .frame {filter:brightness(.92)}
+}
+@keyframes arrive {
+  from {opacity:0;translate:0 12px}
+  to {opacity:1;translate:0 0}
+}
+@keyframes pop {
+  45% {scale:1.28;rotate:-8deg}
+}
+@keyframes light {
+  from {translate:-10% 0;opacity:.35}
+  to {translate:6% 0;opacity:1}
+}
+@keyframes sweep {
+  from {opacity:0;rotate:-10deg}
+  40% {opacity:1}
+  to {opacity:0;rotate:10deg}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .copy>* , .showcase, dialog[open], #empty:not([hidden]) {
+    animation:arrive .55s cubic-bezier(.18,.72,.25,1) backwards;
+  }
+  h1 {animation-delay:55ms}
+  .copy p {animation-delay:100ms}
+  .copy .search {animation-delay:145ms}
+  .showcase {animation-delay:110ms}
+  .hero::before {animation:light 4.5s ease-in-out alternate 2}
+  button,.cta,.search,.frame {transition:scale .18s,background-color .25s,color .25s,box-shadow .3s}
+  button:active,.cta:active,article a:active .frame {scale:.96}
+  article button[aria-pressed=true] svg,#filters [aria-pressed=true] svg {animation:pop .38s ease-out}
+  #cards article.enter,#industries button.enter,footer.enter {animation:arrive .46s ease-out backwards}
+  @media (hover:none) {
+    #cards:not(.list) .enter .frame::before {
+      content:"";position:absolute;inset:-20%;pointer-events:none;
+      background:radial-gradient(#fff6ce 2px,transparent 2.5px) 0 0/10px 10px;
+      mask-image:linear-gradient(110deg,transparent,#000,transparent);
+      animation:sweep 1.25s ease-out both;
+    }
+    #industries button.enter::before {animation:arrive .65s .12s backwards}
+  }
+}
